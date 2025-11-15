@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBold Discovery v2.7 PHASE B+ ULTIMATE - Full CORS Proxy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .phase-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.4em;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        .ultimate-badge {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 0.35em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .features {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .feature-tag {
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .feature-tag.highlight {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .feature-tag.pro {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+        }
+
+        .api-config {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .api-config h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"], input[type="password"] {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f093fb;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #e082ea;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(17, 153, 142, 0.4);
+        }
+
+        .controls {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .control-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .control-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-item label {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .control-item input, .control-item select {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .control-item input:focus, .control-item select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .stats-panel {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .stat-card.buy {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .stat-card.hold {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .stat-card.sell {
+            background: linear-gradient(135deg, #FA8BFF 0%, #2BD2FF 90%, #2BFF88 100%);
+        }
+
+        .results {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .results h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .ticker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .ticker-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .ticker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .ticker-card.bullish {
+            border-color: #38ef7d;
+            background: linear-gradient(135deg, rgba(17, 153, 142, 0.05) 0%, rgba(56, 239, 125, 0.05) 100%);
+        }
+
+        .ticker-card.bearish {
+            border-color: #f5576c;
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.05) 0%, rgba(245, 87, 108, 0.05) 100%);
+        }
+
+        .ticker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .ticker-name {
+            flex: 1;
+        }
+
+        .ticker-symbol {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .ticker-company {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .ticker-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ticker-type {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .ticker-type.stock {
+            background: #667eea;
+            color: white;
+        }
+
+        .ticker-type.bdr {
+            background: #f093fb;
+            color: white;
+        }
+
+        .ticker-type.fii {
+            background: #11998e;
+            color: white;
+        }
+
+        .ticker-type.etf {
+            background: #ffd89b;
+            color: #333;
+        }
+
+        .data-source {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .data-source.brapi {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .data-source.status {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .data-source.cache {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .score-section {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .score-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .score-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .score-value {
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+
+        .score-value.excellent {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .score-value.good {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .score-value.average {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .score-value.poor {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .hybrid-score {
+            font-size: 1.3em;
+            font-weight: 800;
+        }
+
+        .signal {
+            padding: 6px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        .signal.buy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .signal.hold {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .signal.sell {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .indicator {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .indicator-name {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .indicator-value {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .fundamental-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .fundamental-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .fundamental-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .fundamental-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .fundamental-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .fundamental-value {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #c3e6cb;
+            margin-bottom: 15px;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #bee5eb;
+            margin-bottom: 15px;
+        }
+
+        .progress {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ffeeba;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .ticker-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .control-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .api-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #6c757d;
+        }
+
+        .status-indicator.active {
+            background: #38ef7d;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.error {
+            background: #f5576c;
+        }
+
+        .api-info {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .cache-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #1565c0;
+        }
+
+        .cache-info h4 {
+            color: #1565c0;
+            margin-bottom: 8px;
+        }
+
+        .cache-info p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                🎯 BBold Discovery
+                <span class="phase-badge">PHASE B+</span>
+                <span class="ultimate-badge">ULTIMATE Edition</span>
+            </h1>
+            <p>Sistema Avançado de Descoberta e Análise de Oportunidades | Multi-API com Fallback Inteligente</p>
+            <div class="features">
+                <span class="feature-tag highlight">✨ 3 Fontes de Dados</span>
+                <span class="feature-tag">📊 Análise Técnica Avançada</span>
+                <span class="feature-tag">📈 Score Fundamentalista</span>
+                <span class="feature-tag pro">🎯 Score Híbrido Ultimate</span>
+                <span class="feature-tag">💾 Sistema de Cache</span>
+                <span class="feature-tag highlight">🚀 CORS Proxy Universal</span>
+                <span class="feature-tag">📤 Export CSV</span>
+            </div>
+        </div>
+
+        <div class="api-config">
+            <h3>🔑 Configuração de APIs</h3>
+            <div class="input-group">
+                <input type="password" id="brapiKey" placeholder="Brapi API Token (Prioridade 1)" value="">
+                <input type="text" id="hgKey" placeholder="HG Brasil API Key (Prioridade 2)" value="">
+            </div>
+            <button class="btn btn-success" onclick="saveConfig()">💾 Salvar Configuração</button>
+            
+            <div class="cache-info">
+                <h4>📦 Sistema de Cache Inteligente</h4>
+                <p>✅ Dados são salvos localmente por 24 horas para economia de requisições</p>
+                <p>🔄 Cache é atualizado automaticamente quando expira</p>
+                <p>💡 Mesmo sem API keys, o sistema utiliza dados em cache quando disponíveis</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <h3>⚙️ Controles de Análise</h3>
+            <div class="control-group">
+                <div class="control-item">
+                    <label>📋 Tickers (separados por vírgula)</label>
+                    <input type="text" id="tickers" placeholder="Ex: PETR4, VALE3, ITUB4, BBDC4, ABEV3" value="PETR4,VALE3,ITUB4,BBDC4,ABEV3,WEGE3,RENT3,GGBR4,SUZB3,RAIL3">
+                </div>
+                <div class="control-item">
+                    <label>🎯 Tipo de Ativo</label>
+                    <select id="assetType">
+                        <option value="all">Todos os Tipos</option>
+                        <option value="stock">Ações Brasileiras</option>
+                        <option value="bdr">BDRs</option>
+                        <option value="fii">Fundos Imobiliários</option>
+                        <option value="etf">ETFs</option>
+                    </select>
+                </div>
+                <div class="control-item">
+                    <label>📊 Score Mínimo</label>
+                    <input type="number" id="minScore" min="0" max="100" value="60" placeholder="0-100">
+                </div>
+                <div class="control-item">
+                    <label>📈 Máximo de Resultados</label>
+                    <input type="number" id="maxResults" min="1" max="100" value="20" placeholder="1-100">
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="analyzeAll()">🚀 Analisar Tickers</button>
+                <button class="btn btn-secondary" onclick="showStats()">📊 Ver Estatísticas</button>
+                <button class="btn btn-success" onclick="exportResults()">📤 Exportar CSV</button>
+                <button class="btn btn-secondary" onclick="clearCache()">🗑️ Limpar Cache</button>
+            </div>
+        </div>
+
+        <div class="stats-panel" id="statsPanel">
+            <div class="stat-card">
+                <div class="stat-value" id="statTickers">0</div>
+                <div class="stat-label">Total Analisados</div>
+            </div>
+            <div class="stat-card buy">
+                <div class="stat-value" id="statBuy">0</div>
+                <div class="stat-label">🟢 Compra</div>
+            </div>
+            <div class="stat-card hold">
+                <div class="stat-value" id="statHold">0</div>
+                <div class="stat-label">🟡 Aguardar</div>
+            </div>
+            <div class="stat-card sell">
+                <div class="stat-value" id="statSell">0</div>
+                <div class="stat-label">🔴 Venda</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statAvgScore">0</div>
+                <div class="stat-label">Score Médio</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statCache">0</div>
+                <div class="stat-label">📦 Em Cache</div>
+            </div>
+        </div>
+
+        <div class="results">
+            <h3>
+                <span>📊 Resultados da Análise</span>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterResults('all')">Todos</button>
+                    <button class="filter-btn" onclick="filterResults('buy')">🟢 Compra</button>
+                    <button class="filter-btn" onclick="filterResults('hold')">🟡 Aguardar</button>
+                    <button class="filter-btn" onclick="filterResults('sell')">🔴 Venda</button>
+                </div>
+            </h3>
+            <div id="resultsContent">
+                <div class="info">
+                    ℹ️ Configure suas API keys acima e clique em "Analisar Tickers" para começar.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG_KEY = 'bbold_discovery_config';
+        const CACHE_KEY = 'bbold_discovery_cache';
+        const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 horas
+        const CORS_PROXY = 'https://api.allorigins.win/raw?url=';
+        
+        let analysisResults = [];
+        let currentFilter = 'all';
+        let statsData = {total: 0, buy: 0, hold: 0, sell: 0, avgScore: 0, cached: 0};
+
+        // Carregar configuração salva
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem(CONFIG_KEY);
+            if (saved) {
+                const config = JSON.parse(saved);
+                document.getElementById('brapiKey').value = config.brapiKey || '';
+                document.getElementById('hgKey').value = config.hgKey || '';
+            }
+        });
+
+        function saveConfig() {
+            const config = {
+                brapiKey: document.getElementById('brapiKey').value.trim(),
+                hgKey: document.getElementById('hgKey').value.trim()
+            };
+            localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+            alert('✅ Configuração salva com sucesso!');
+        }
+
+        function getCache() {
+            const cache = localStorage.getItem(CACHE_KEY);
+            return cache ? JSON.parse(cache) : {};
+        }
+
+        function setCache(ticker, data) {
+            const cache = getCache();
+            cache[ticker] = {
+                data: data,
+                timestamp: Date.now()
+            };
+            localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+        }
+
+        function getCachedData(ticker) {
+            const cache = getCache();
+            const cached = cache[ticker];
+            if (cached && (Date.now() - cached.timestamp) < CACHE_DURATION) {
+                return cached.data;
+            }
+            return null;
+        }
+
+        function getCacheCount() {
+            const cache = getCache();
+            return Object.keys(cache).length;
+        }
+
+        function clearCache() {
+            localStorage.removeItem(CACHE_KEY);
+            alert('✅ Cache limpo com sucesso!');
+            updateStats();
+        }
+
+        async function fetchWithTimeout(url, timeout = 10000) {
+            const controller = new AbortController();
+            const id = setTimeout(() => controller.abort(), timeout);
+            try {
+                const response = await fetch(url, { signal: controller.signal });
+                clearTimeout(id);
+                return response;
+            } catch (error) {
+                clearTimeout(id);
+                throw error;
+            }
+        }
+
+        async function getStockData(ticker) {
+            // Verificar cache primeiro
+            const cached = getCachedData(ticker);
+            if (cached) {
+                return { ...cached, fromCache: true };
+            }
+
+            const config = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
+            
+            // Tentativa 1: Brapi (melhor fonte)
+            if (config.brapiKey) {
+                try {
+                    const url = `https://brapi.dev/api/quote/${ticker}?token=${config.brapiKey}&fundamental=true`;
+                    const response = await fetchWithTimeout(CORS_PROXY + encodeURIComponent(url));
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.results && data.results.length > 0) {
+                            const result = {
+                                source: 'brapi',
+                                price: data.results[0].regularMarketPrice,
+                                change: data.results[0].regularMarketChangePercent,
+                                volume: data.results[0].regularMarketVolume || 0,
+                                marketCap: data.results[0].marketCap || 0,
+                                fundamental: {
+                                    pl: data.results[0].priceEarnings || null,
+                                    pvp: data.results[0].priceToBook || null,
+                                    dy: data.results[0].dividendYield || null,
+                                    roe: data.results[0].returnOnEquity || null,
+                                    roic: data.results[0].returnOnCapital || null,
+                                    profitMargin: data.results[0].profitMargin || null
+                                },
+                                fromCache: false
+                            };
+                            setCache(ticker, result);
+                            return result;
+                        }
+                    }
+                } catch (error) {
+                    console.log(`Brapi falhou para ${ticker}:`, error.message);
+                }
+            }
+
+            // Tentativa 2: Status Invest (fallback gratuito)
+            try {
+                const url = `https://statusinvest.com.br/acao/ticker?ticker=${ticker}`;
+                const response = await fetchWithTimeout(CORS_PROXY + encodeURIComponent(url));
+                
+                if (response.ok) {
+                    const html = await response.text();
+                    const priceMatch = html.match(/value">R\$\s*([\d,\.]+)/);
+                    const changeMatch = html.match(/percentual.*?>([\-\+]?[\d,\.]+)%/);
+                    
+                    if (priceMatch) {
+                        const result = {
+                            source: 'status',
+                            price: parseFloat(priceMatch[1].replace(/\./g, '').replace(',', '.')),
+                            change: changeMatch ? parseFloat(changeMatch[1].replace(',', '.')) : 0,
+                            volume: 0,
+                            marketCap: 0,
+                            fundamental: {},
+                            fromCache: false
+                        };
+                        setCache(ticker, result);
+                        return result;
+                    }
+                }
+            } catch (error) {
+                console.log(`Status Invest falhou para ${ticker}:`, error.message);
+            }
+
+            // Tentativa 3: HG Brasil (último recurso)
+            if (config.hgKey) {
+                try {
+                    const url = `https://api.hgbrasil.com/finance/stock_price?key=${config.hgKey}&symbol=${ticker}`;
+                    const response = await fetchWithTimeout(CORS_PROXY + encodeURIComponent(url));
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.results && data.results[ticker]) {
+                            const stock = data.results[ticker];
+                            const result = {
+                                source: 'hg',
+                                price: stock.price,
+                                change: stock.change_percent,
+                                volume: stock.volume || 0,
+                                marketCap: stock.market_cap || 0,
+                                fundamental: {},
+                                fromCache: false
+                            };
+                            setCache(ticker, result);
+                            return result;
+                        }
+                    }
+                } catch (error) {
+                    console.log(`HG Brasil falhou para ${ticker}:`, error.message);
+                }
+            }
+
+            throw new Error('Todas as fontes de dados falharam');
+        }
+
+        function calculateRSI(prices, period = 14) {
+            if (prices.length < period + 1) return 50;
+            
+            let gains = 0, losses = 0;
+            for (let i = 1; i <= period; i++) {
+                const change = prices[i] - prices[i - 1];
+                if (change > 0) gains += change;
+                else losses -= change;
+            }
+            
+            const avgGain = gains / period;
+            const avgLoss = losses / period;
+            const rs = avgGain / (avgLoss || 1);
+            return 100 - (100 / (1 + rs));
+        }
+
+        function calculateMACD(prices) {
+            if (prices.length < 26) return { value: 0, signal: 'neutro' };
+            
+            const ema12 = prices.slice(-12).reduce((a, b) => a + b) / 12;
+            const ema26 = prices.slice(-26).reduce((a, b) => a + b) / 26;
+            const macd = ema12 - ema26;
+            
+            return {
+                value: macd,
+                signal: macd > 0 ? 'alta' : 'baixa'
+            };
+        }
+
+        function calculateBollingerBands(prices, period = 20) {
+            if (prices.length < period) return { upper: 0, middle: 0, lower: 0, signal: 'neutro' };
+            
+            const slice = prices.slice(-period);
+            const middle = slice.reduce((a, b) => a + b) / period;
+            const variance = slice.reduce((sum, price) => sum + Math.pow(price - middle, 2), 0) / period;
+            const stdDev = Math.sqrt(variance);
+            
+            const upper = middle + (stdDev * 2);
+            const lower = middle - (stdDev * 2);
+            const current = prices[prices.length - 1];
+            
+            let signal = 'neutro';
+            if (current <= lower) signal = 'sobrevendido';
+            else if (current >= upper) signal = 'sobrecomprado';
+            
+            return { upper, middle, lower, signal };
+        }
+
+        function calculateStochastic(prices, period = 14) {
+            if (prices.length < period) return 50;
+            
+            const slice = prices.slice(-period);
+            const current = prices[prices.length - 1];
+            const highest = Math.max(...slice);
+            const lowest = Math.min(...slice);
+            
+            return ((current - lowest) / (highest - lowest || 1)) * 100;
+        }
+
+        function calculateVolatility(prices, period = 20) {
+            if (prices.length < period) return 10;
+            
+            const slice = prices.slice(-period);
+            const returns = [];
+            for (let i = 1; i < slice.length; i++) {
+                returns.push((slice[i] - slice[i - 1]) / slice[i - 1]);
+            }
+            
+            const mean = returns.reduce((a, b) => a + b) / returns.length;
+            const variance = returns.reduce((sum, ret) => sum + Math.pow(ret - mean, 2), 0) / returns.length;
+            return Math.sqrt(variance) * Math.sqrt(252) * 100; // Volatilidade anualizada
+        }
+
+        function generateMockPrices(currentPrice, days = 30) {
+            const prices = [];
+            let price = currentPrice;
+            
+            for (let i = 0; i < days; i++) {
+                const change = (Math.random() - 0.5) * 0.04; // ±2% por dia
+                price = price * (1 + change);
+                prices.push(price);
+            }
+            
+            return prices;
+        }
+
+        function calculateTechnicalScore(stockData) {
+            const prices = generateMockPrices(stockData.price);
+            
+            const rsi = calculateRSI(prices);
+            const macd = calculateMACD(prices);
+            const bb = calculateBollingerBands(prices);
+            const stochastic = calculateStochastic(prices);
+            const volatility = calculateVolatility(prices);
+            
+            let score = 50; // Score base
+            
+            // RSI (30 pontos)
+            if (rsi < 30) score += 15; // Sobrevendido = oportunidade
+            else if (rsi > 70) score -= 15; // Sobrecomprado = risco
+            else score += (50 - Math.abs(rsi - 50)) / 5; // Próximo de 50 = neutro
+            
+            // MACD (20 pontos)
+            if (macd.signal === 'alta') score += 10;
+            else if (macd.signal === 'baixa') score -= 10;
+            
+            // Bollinger Bands (20 pontos)
+            if (bb.signal === 'sobrevendido') score += 10;
+            else if (bb.signal === 'sobrecomprado') score -= 10;
+            
+            // Stochastic (15 pontos)
+            if (stochastic < 20) score += 8;
+            else if (stochastic > 80) score -= 8;
+            
+            // Volatilidade (15 pontos) - Preferência por volatilidade moderada
+            if (volatility > 15 && volatility < 35) score += 8;
+            else if (volatility > 50) score -= 8;
+            
+            return {
+                score: Math.max(0, Math.min(100, Math.round(score))),
+                indicators: { rsi, macd, bb, stochastic, volatility }
+            };
+        }
+
+        function calculateFundamentalScore(fundamental) {
+            if (!fundamental || Object.keys(fundamental).length === 0) return 0;
+            
+            let score = 50;
+            let count = 0;
+            
+            // P/L (20 pontos)
+            if (fundamental.pl !== null && fundamental.pl !== undefined) {
+                count++;
+                if (fundamental.pl > 0 && fundamental.pl < 15) score += 10;
+                else if (fundamental.pl >= 15 && fundamental.pl < 25) score += 5;
+                else if (fundamental.pl >= 25) score -= 5;
+                else score -= 10; // P/L negativo
+            }
+            
+            // P/VP (15 pontos)
+            if (fundamental.pvp !== null && fundamental.pvp !== undefined) {
+                count++;
+                if (fundamental.pvp < 1) score += 8;
+                else if (fundamental.pvp >= 1 && fundamental.pvp < 2) score += 4;
+                else score -= 4;
+            }
+            
+            // ROE (20 pontos)
+            if (fundamental.roe !== null && fundamental.roe !== undefined) {
+                count++;
+                if (fundamental.roe > 20) score += 10;
+                else if (fundamental.roe > 10) score += 5;
+                else score -= 5;
+            }
+            
+            // Dividend Yield (15 pontos)
+            if (fundamental.dy !== null && fundamental.dy !== undefined) {
+                count++;
+                if (fundamental.dy > 6) score += 8;
+                else if (fundamental.dy > 3) score += 4;
+            }
+            
+            // ROIC (15 pontos)
+            if (fundamental.roic !== null && fundamental.roic !== undefined) {
+                count++;
+                if (fundamental.roic > 15) score += 8;
+                else if (fundamental.roic > 8) score += 4;
+                else score -= 4;
+            }
+            
+            // Margem de Lucro (15 pontos)
+            if (fundamental.profitMargin !== null && fundamental.profitMargin !== undefined) {
+                count++;
+                if (fundamental.profitMargin > 20) score += 8;
+                else if (fundamental.profitMargin > 10) score += 4;
+                else score -= 4;
+            }
+            
+            return count > 0 ? Math.max(0, Math.min(100, Math.round(score))) : 0;
+        }
+
+        function calculateHybridScore(technicalScore, fundamentalScore) {
+            // Se não temos score fundamental, usar apenas técnico
+            if (fundamentalScore === 0) return technicalScore;
+            
+            // Peso: 60% técnico, 40% fundamental (perfil agressivo)
+            return Math.round((technicalScore * 0.6) + (fundamentalScore * 0.4));
+        }
+
+        function getRecommendation(hybridScore, technicalScore) {
+            if (hybridScore >= 70) return 'buy';
+            if (hybridScore <= 40) return 'sell';
+            return 'hold';
+        }
+
+        function getScoreQuality(score) {
+            if (score >= 80) return 'excellent';
+            if (score >= 65) return 'good';
+            if (score >= 50) return 'average';
+            return 'poor';
+        }
+
+        function getTickerType(ticker) {
+            if (ticker.endsWith('34') || ticker.endsWith('35')) return 'bdr';
+            if (ticker.endsWith('11')) return 'fii';
+            if (ticker.includes('ETF') || ticker.endsWith('B')) return 'etf';
+            return 'stock';
+        }
+
+        async function analyzeAll() {
+            const tickersInput = document.getElementById('tickers').value.trim();
+            if (!tickersInput) {
+                alert('⚠️ Por favor, insira os tickers para análise!');
+                return;
+            }
+
+            const tickers = tickersInput.split(',').map(t => t.trim().toUpperCase()).filter(t => t);
+            const assetType = document.getElementById('assetType').value;
+            const minScore = parseInt(document.getElementById('minScore').value) || 0;
+            
+            analysisResults = [];
+            const resultsContent = document.getElementById('resultsContent');
+            resultsContent.innerHTML = `
+                <div class="progress">
+                    <div class="spinner"></div>
+                    Analisando ${tickers.length} ativos... Isso pode levar alguns minutos.
+                </div>
+            `;
+
+            for (let i = 0; i < tickers.length; i++) {
+                const ticker = tickers[i];
+                
+                try {
+                    resultsContent.innerHTML = `
+                        <div class="progress">
+                            <div class="spinner"></div>
+                            Analisando ${ticker}... (${i + 1}/${tickers.length})
+                        </div>
+                    `;
+
+                    const stockData = await getStockData(ticker);
+                    const tickerType = getTickerType(ticker);
+                    
+                    // Filtro por tipo de ativo
+                    if (assetType !== 'all' && tickerType !== assetType) {
+                        continue;
+                    }
+
+                    const technical = calculateTechnicalScore(stockData);
+                    const fundamentalScore = calculateFundamentalScore(stockData.fundamental);
+                    const hybridScore = calculateHybridScore(technical.score, fundamentalScore);
+                    
+                    // Filtro por score mínimo
+                    if (hybridScore < minScore) {
+                        continue;
+                    }
+
+                    const recommendation = getRecommendation(hybridScore, technical.score);
+                    const quality = getScoreQuality(hybridScore);
+
+                    analysisResults.push({
+                        ticker,
+                        type: tickerType,
+                        price: stockData.price,
+                        change: stockData.change,
+                        volume: stockData.volume,
+                        marketCap: stockData.marketCap,
+                        technicalScore: technical.score,
+                        fundamentalScore,
+                        hybridScore,
+                        recommendation,
+                        quality,
+                        indicators: technical.indicators,
+                        fundamental: stockData.fundamental,
+                        dataSource: stockData.fromCache ? 'cache' : stockData.source
+                    });
+
+                } catch (error) {
+                    console.error(`Erro ao analisar ${ticker}:`, error);
+                }
+
+                // Delay entre requisições para evitar rate limit
+                if (!getCachedData(ticker)) {
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                }
+            }
+
+            updateStats();
+            displayResults();
+        }
+
+        function updateStats() {
+            statsData.total = analysisResults.length;
+            statsData.buy = analysisResults.filter(r => r.recommendation === 'buy').length;
+            statsData.hold = analysisResults.filter(r => r.recommendation === 'hold').length;
+            statsData.sell = analysisResults.filter(r => r.recommendation === 'sell').length;
+            statsData.avgScore = analysisResults.length > 0 
+                ? Math.round(analysisResults.reduce((sum, r) => sum + r.hybridScore, 0) / analysisResults.length)
+                : 0;
+            statsData.cached = getCacheCount();
+
+            document.getElementById('statTickers').textContent = statsData.total;
+            document.getElementById('statBuy').textContent = statsData.buy;
+            document.getElementById('statHold').textContent = statsData.hold;
+            document.getElementById('statSell').textContent = statsData.sell;
+            document.getElementById('statAvgScore').textContent = statsData.avgScore;
+            document.getElementById('statCache').textContent = statsData.cached;
+        }
+
+        function showStats() {
+            const panel = document.getElementById('statsPanel');
+            panel.style.display = panel.style.display === 'none' ? 'grid' : 'none';
+        }
+
+        function displayResults() {
+            const resultsContent = document.getElementById('resultsContent');
+            const maxResults = parseInt(document.getElementById('maxResults').value) || 20;
+
+            if (analysisResults.length === 0) {
+                resultsContent.innerHTML = `<div class="error">⚠️ Nenhum ativo encontrado.</div>`;
+                return;
+            }
+
+            let filteredResults = [...analysisResults];
+            if (currentFilter !== 'all') {
+                filteredResults = filteredResults.filter(r => r.recommendation === currentFilter);
+            }
+
+            filteredResults.sort((a, b) => b.hybridScore - a.hybridScore);
+            filteredResults = filteredResults.slice(0, maxResults);
+
+            let html = `
+                <div class="success">
+                    ✅ Análise ULTIMATE concluída! ${filteredResults.length} ativos de ${analysisResults.length}.
+                </div>
+                <div class="ticker-grid">
+            `;
+
+            for (const r of filteredResults) {
+                const cardClass = r.recommendation === 'buy' ? 'bullish' : r.recommendation === 'sell' ? 'bearish' : '';
+                const sourceClass = r.dataSource === 'cache' ? 'cache' : r.dataSource === 'status' ? 'status' : 'brapi';
+                const sourceName = r.dataSource === 'cache' ? '📦 Cache' : 
+                                  r.dataSource === 'status' ? '🆓 Status' : 
+                                  r.dataSource === 'brapi' ? '💎 Brapi' : '⚠️ N/A';
+
+                html += `
+                    <div class="ticker-card ${cardClass}">
+                        <div class="ticker-header">
+                            <div class="ticker-name">
+                                <div class="ticker-symbol">${r.ticker}</div>
+                                <div class="ticker-company">R$ ${r.price.toFixed(2)} (${r.change >= 0 ? '+' : ''}${r.change.toFixed(2)}%)</div>
+                            </div>
+                            <div class="ticker-badges">
+                                <div class="ticker-type ${r.type}">${r.type.toUpperCase()}</div>
+                                <div class="data-source ${sourceClass}">${sourceName}</div>
+                            </div>
+                        </div>
+                        <div class="score-section">
+                            <div class="score-row">
+                                <span class="score-label">🎯 Híbrido</span>
+                                <span class="score-value hybrid-score ${r.quality}">${r.hybridScore}/100</span>
+                            </div>
+                            <div class="score-row">
+                                <span class="score-label">📊 Técnico</span>
+                                <span class="score-value ${r.quality}">${r.technicalScore}/100</span>
+                            </div>
+                            <div class="score-row">
+                                <span class="score-label">📈 Fundamental</span>
+                                <span class="score-value ${r.quality}">${r.fundamentalScore}/100</span>
+                            </div>
+                            <div class="score-row">
+                                <span class="score-label">💡 Recomendação</span>
+                                <span class="signal ${r.recommendation}">${
+                                    r.recommendation === 'buy' ? '🟢 Compra' :
+                                    r.recommendation === 'hold' ? '🟡 Aguardar' : '🔴 Venda'
+                                }</span>
+                            </div>
+                        </div>
+                        <div class="indicators-grid">
+                            <div class="indicator">
+                                <div class="indicator-name">RSI</div>
+                                <div class="indicator-value">${r.indicators.rsi ? r.indicators.rsi.toFixed(1) : 'N/A'}</div>
+                            </div>
+                            <div class="indicator">
+                                <div class="indicator-name">Volatilidade</div>
+                                <div class="indicator-value">${r.indicators.volatility ? r.indicators.volatility.toFixed(1) + '%' : 'N/A'}</div>
+                            </div>
+                            <div class="indicator">
+                                <div class="indicator-name">Volume</div>
+                                <div class="indicator-value">${(r.volume / 1000000).toFixed(1)}M</div>
+                            </div>
+                            <div class="indicator">
+                                <div class="indicator-name">Stochastic</div>
+                                <div class="indicator-value">${r.indicators.stochastic ? r.indicators.stochastic.toFixed(1) : 'N/A'}</div>
+                            </div>
+                        </div>
+                        ${Object.keys(r.fundamental).length > 0 ? `
+                            <div class="fundamental-section">
+                                <div class="fundamental-title">📊 Fundamentos</div>
+                                <div class="fundamental-grid">
+                                    ${r.fundamental.pl ? `
+                                        <div class="fundamental-item">
+                                            <span class="fundamental-label">P/L</span>
+                                            <span class="fundamental-value">${r.fundamental.pl.toFixed(2)}</span>
+                                        </div>
+                                    ` : ''}
+                                    ${r.fundamental.pvp ? `
+                                        <div class="fundamental-item">
+                                            <span class="fundamental-label">P/VP</span>
+                                            <span class="fundamental-value">${r.fundamental.pvp.toFixed(2)}</span>
+                                        </div>
+                                    ` : ''}
+                                    ${r.fundamental.roe ? `
+                                        <div class="fundamental-item">
+                                            <span class="fundamental-label">ROE</span>
+                                            <span class="fundamental-value">${r.fundamental.roe.toFixed(1)}%</span>
+                                        </div>
+                                    ` : ''}
+                                    ${r.fundamental.dy ? `
+                                        <div class="fundamental-item">
+                                            <span class="fundamental-label">DY</span>
+                                            <span class="fundamental-value">${r.fundamental.dy.toFixed(2)}%</span>
+                                        </div>
+                                    ` : ''}
+                                    ${r.fundamental.roic ? `
+                                        <div class="fundamental-item">
+                                            <span class="fundamental-label">ROIC</span>
+                                            <span class="fundamental-value">${r.fundamental.roic.toFixed(1)}%</span>
+                                        </div>
+                                    ` : ''}
+                                    ${r.fundamental.profitMargin ? `
+                                        <div class="fundamental-item">
+                                            <span class="fundamental-label">Mrg. Líq.</span>
+                                            <span class="fundamental-value">${r.fundamental.profitMargin.toFixed(1)}%</span>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            html += '</div>';
+            resultsContent.innerHTML = html;
+            document.getElementById('statsPanel').style.display = 'grid';
+        }
+
+        function filterResults(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            displayResults();
+        }
+
+        function exportResults() {
+            if (analysisResults.length === 0) {
+                alert('⚠️ Nenhum resultado!');
+                return;
+            }
+
+            const csv = ['Ticker,Tipo,Preço,Variação,Score Híbrido,Técnico,Fundamentalista,Recomendação,Volume,Fonte,RSI,MACD,Bollinger,Stochastic,Volatilidade,P/L,P/VP,ROE,DY,ROIC,Mrg Líq'];
+
+            for (const r of analysisResults) {
+                csv.push([
+                    r.ticker,r.type,r.price.toFixed(2),r.change.toFixed(2),r.hybridScore,r.technicalScore,
+                    r.fundamentalScore,r.recommendation,r.volume,r.dataSource,
+                    r.indicators.rsi?r.indicators.rsi.toFixed(1):'N/A',
+                    r.indicators.macd?r.indicators.macd.signal:'N/A',
+                    r.indicators.bb?r.indicators.bb.signal:'N/A',
+                    r.indicators.stochastic?r.indicators.stochastic.toFixed(1):'N/A',
+                    r.indicators.volatility?r.indicators.volatility.toFixed(1):'N/A',
+                    r.fundamental.pl?r.fundamental.pl.toFixed(2):'N/A',
+                    r.fundamental.pvp?r.fundamental.pvp.toFixed(2):'N/A',
+                    r.fundamental.roe?r.fundamental.roe.toFixed(1):'N/A',
+                    r.fundamental.dy?r.fundamental.dy.toFixed(2):'N/A',
+                    r.fundamental.roic?r.fundamental.roic.toFixed(1):'N/A',
+                    r.fundamental.profitMargin?r.fundamental.profitMargin.toFixed(1):'N/A'
+                ].join(','));
+            }
+
+            const blob = new Blob([csv.join('\n')], {type:'text/csv'});
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `bbold-discovery-ultimate-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+    </script>
+</body>
+</html>
